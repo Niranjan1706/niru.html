@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Love Login & Large Portfolio</title>
+  <meta name="viewport" content="width=1200, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css?family=Pacifico&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Quicksand&display=swap" rel="stylesheet">
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      box-sizing: border-box;
+      font-family: 'Quicksand', sans-serif;
+    }
+    .background {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #f8bbd0 0%, #f06292 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: auto;
+    }
+    .container {
+      background: rgba(255,255,255,0.9);
+      border-radius: 32px;
+      box-shadow: 0 8px 32px rgba(240,98,146,0.2);
+      padding: 48px 32px;
+      width: 340px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+    .cat-area {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+    .cat-img {
+      width: 110px;
+      height: auto;
+      border-radius: 24px;
+      box-shadow: 0 6px 18px rgba(240,98,146,0.13);
+      transition: transform 0.2s;
+      margin-bottom: 2px;
+    }
+    .cat-img:hover {
+      transform: scale(1.05) rotate(-3deg);
+    }
+    .title {
+      font-family: 'Pacifico', cursive;
+      color: #f06292;
+      margin-bottom: 12px;
+      font-size: 2em;
+    }
+    .subtitle {
+      color: #ad1457;
+      margin-bottom: 32px;
+      font-size: 1.1em;
+      font-family: 'Quicksand', sans-serif;
+    }
+    .input-wrapper {
+      position: relative;
+      margin-bottom: 24px;
+    }
+    .input {
+      padding: 12px 44px 12px 16px;
+      border-radius: 22px;
+      border: 1.5px solid #f06292;
+      width: 100%;
+      outline: none;
+      font-size: 1em;
+      box-sizing: border-box;
+      transition: border-color 0.2s;
+      font-family: 'Quicksand', sans-serif;
+    }
+    .input:focus {
+      border-color: #ad1457;
+    }
+    .heart-icon {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #f06292;
+      width: 22px;
+      height: 22px;
+      pointer-events: none;
+    }
+    .button {
+      background: linear-gradient(90deg, #f06292, #f8bbd0);
+      color: white;
+      border: none;
+      border-radius: 22px;
+      padding: 12px 36px;
+      font-size: 1.2em;
+      font-family: 'Quicksand', sans-serif;
+      cursor: pointer;
+      margin-top: 12px;
+      box-shadow: 0 4px 16px rgba(240,98,146,0.15);
+      transition: background 0.2s, transform 0.1s;
+    }
+    .button:hover {
+      background: linear-gradient(90deg, #ad1457, #f06292);
+      transform: scale(1.05);
+    }
+    .message {
+      margin-top: 24px;
+      font-size: 1em;
+      color: #ad1457;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    .floating-heart {
+      position: absolute;
+      opacity: 0.7;
+      animation: float 3s infinite;
+      z-index: 1;
+    }
+    .floating-heart1 { left:12%; top:26%; font-size:2em; animation-delay:0s; }
+    .floating-heart2 { left:80%; top:15%; font-size:2.5em; animation-delay:0.7s; }
+    .floating-heart3 { left:65%; top:70%; font-size:1.8em; animation-delay:1.3s; }
+    .floating-heart4 { left:35%; top:85%; font-size:2.3em; animation-delay:2.1s; }
+    .floating-heart5 { left:5%;  top:70%; font-size:1.5em; animation-delay:1.8s; }
+    .floating-heart6 { left:90%; top:50%; font-size:2.1em; animation-delay:1.1s; }
+    @keyframes float {
+      0%   { transform: translateY(0);}
+      50%  { transform: translateY(-20px);}
+      100% { transform: translateY(0);}
+    }
+    .svg-heart {
+      fill: #ff4081;
+      width: 1em;
+      height: 1em;
+      display: inline-block;
+      vertical-align: middle;
+    }
+   
+    .portfolio-section {
+      background: rgba(255,255,255,0.97);
+      border-radius: 32px;
+      box-shadow: 0 8px 32px rgba(240,98,146,0.2);
+      padding: 40px 24px;
+      max-width: 1100px;
+      width: 100%;
+      margin: 40px auto;
+      position: relative;
+      z-index: 2;
+      display: none;
+      animation: fadeIn 1s;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px);}
+      to   { opacity: 1; transform: translateY(0);}
+    }
+    .portfolio-title {
+      font-family: 'Pacifico', cursive;
+      font-size: 2.2em;
+      color: #f06292;
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    /* First 10 - alternating row style */
+    .portfolio-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 36px;
+      gap: 40px;
+      justify-content: center;
+    }
+    .portfolio-item.reverse {
+      flex-direction: row-reverse;
+    }
+    .portfolio-media {
+      flex: 1 1 48%;
+      max-width: 400px;
+      padding: 8px;
+      border-radius: 18px;
+      box-shadow: 0 6px 18px rgba(240,98,146,0.13);
+      background: #fff8f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .portfolio-media img, 
+    .portfolio-media video {
+      width: 100%;
+      max-width: 380px;
+      border-radius: 14px;
+      box-shadow: 0 2px 8px rgba(240,98,146,0.09);
+    }
+    .portfolio-note {
+      flex: 1 1 48%;
+      font-size: 1.1em;
+      background: rgba(252,228,236,0.8);
+      padding: 22px 22px;
+      border-radius: 14px;
+      color: #ad1457;
+      box-shadow: 0 2px 8px rgba(240,98,146,0.07);
+      font-family: 'Quicksand', sans-serif;
+      min-width: 120px;
+    }
+    /* After 10 - two media per row, notes below */
+    .portfolio-grid-pair {
+      display: flex;
+      gap: 32px;
+      justify-content: center;
+      margin-bottom: 44px;
+      flex-wrap: wrap;
+    }
+    .portfolio-grid-media {
+      width: 48%;
+      max-width: 400px;
+      background: #fff8f9;
+      border-radius: 18px;
+      box-shadow: 0 6px 18px rgba(240,98,146,0.13);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    .portfolio-grid-media img, 
+    .portfolio-grid-media video {
+      width: 100%;
+      max-width: 380px;
+      border-radius: 14px;
+      margin-bottom: 0;
+      box-shadow: 0 2px 8px rgba(240,98,146,0.09);
+    }
+    .portfolio-grid-note {
+      width: 100%;
+      font-size: 1.05em;
+      background: rgba(252,228,236,0.7);
+      padding: 14px 16px 18px 16px;
+      border-radius: 0 0 14px 14px;
+      color: #ad1457;
+      box-shadow: 0 2px 8px rgba(240,98,146,0.07);
+      font-family: 'Quicksand', sans-serif;
+      margin-top: 0;
+      text-align: left;
+    }
+    /* Responsive */
+    @media (max-width: 1200px) {
+      .portfolio-section { max-width: 98vw;}
+      .portfolio-media, .portfolio-grid-media { max-width: 97vw;}
+      .portfolio-item, .portfolio-item.reverse, .portfolio-grid-pair { flex-direction: column; gap: 18px;}
+      .portfolio-note, .portfolio-grid-note { min-width: 0; width: 100%; }
+      .portfolio-grid-media { width: 100%; }
+    }
+    /* Message Page Styles */
+    .message-page {
+      display: none;
+      position: fixed;
+      left: 0; top: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 10;
+      background: linear-gradient(135deg, #f8bbd0 0%, #f06292 100%);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+    .message-box {
+      /* Added sample Unsplash image for background */
+      background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80') center center/cover no-repeat, rgba(255,255,255,0.93);
+      border-radius: 32px;
+      box-shadow: 0 8px 32px rgba(240,98,146,0.2);
+      padding: 48px 32px;
+      max-width: 700px;
+      width: 92vw;
+      min-height: 300px;
+      font-size: 1.35em;
+      color: #ad1457;
+      font-family: 'Quicksand', sans-serif;
+      text-align: left;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 32px;
+    }
+    .back-button {
+      background: linear-gradient(90deg, #f06292, #f8bbd0);
+      color: white;
+      border: none;
+      border-radius: 22px;
+      padding: 12px 36px;
+      font-size: 1.1em;
+      font-family: 'Quicksand', sans-serif;
+      cursor: pointer;
+      margin-top: 12px;
+      box-shadow: 0 4px 16px rgba(240,98,146,0.15);
+      transition: background 0.2s, transform 0.1s;
+    }
+    .back-button:hover {
+      background: linear-gradient(90deg, #ad1457, #f06292);
+      transform: scale(1.05);
+    }
+    .show-message-btn {
+      background: linear-gradient(90deg, #f06292, #f8bbd0);
+      color: white;
+      border: none;
+      border-radius: 22px;
+      padding: 12px 36px;
+      font-size: 1.15em;
+      font-family: 'Quicksand', sans-serif;
+      cursor: pointer;
+      margin: 0 auto 20px auto;
+      margin-top: 36px;
+      box-shadow: 0 4px 16px rgba(240,98,146,0.15);
+      transition: background 0.2s, transform 0.1s;
+      display: block;
+    }
+    .show-message-btn:hover {
+      background: linear-gradient(90deg, #ad1457, #f06292);
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <div class="background">
+    <!-- Animated floating hearts -->
+    <span class="floating-heart floating-heart1"><svg class="svg-heart" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41 1.01 4.5 2.09C13.09 4.01 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>
+    <span class="floating-heart floating-heart2"><svg class="svg-heart" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41 1.01 4.5 2.09C13.09 4.01 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>
+    <span class="floating-heart floating-heart3"><svg class="svg-heart" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41 1.01 4.5 2.09C13.09 4.01 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>
+    <span class="floating-heart floating-heart4"><svg class="svg-heart" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41 1.01 4.5 2.09C13.09 4.01 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>
+    <span class="floating-heart floating-heart5"><svg class="svg-heart" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41 1.01 4.5 2.09C13.09 4.01 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>
+    <span class="floating-heart floating-heart6"><svg class="svg-heart" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41 1.01 4.5 2.09C13.09 4.01 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>
+    <!-- Main login container -->
+    <div class="container" id="login-container">
+      <div class="cat-area">
+        <img class="cat-img" src="https://i1.ruliweb.com/img/21/05/02/17928744826223b96.jpg" alt="Realistic Cat" />
+      </div>
+      <div class="title">Hii Poonakanni</div>
+      <div class="subtitle">Let your heart lead the way! 💝</div>
+      <form id="love-login-form" autocomplete="off">
+        <div class="input-wrapper">
+          <input class="input" type="text" id="name" name="name" placeholder="Your lovely name" autofocus>
+          <span class="heart-icon">
+            <svg class="svg-heart" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41 1.01 4.5 2.09C13.09 4.01 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </span>
+        </div>
+        <div class="input-wrapper">
+          <input class="input" type="password" id="password" name="password" placeholder="Secret password">
+          <span class="heart-icon">
+            <svg class="svg-heart" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41 1.01 4.5 2.09C13.09 4.01 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </span>
+        </div>
+        <button type="submit" class="button">Login with Love</button>
+      </form>
+      <div class="message" id="login-message"></div>
+    </div>
+    <!-- Portfolio Section (hidden until login) -->
+    <div class="portfolio-section" id="portfolio-section">
+      <div class="portfolio-title">My Love Portfolio</div>
+      <!-- First 10 stories: alternating left/right -->
+      <!-- For brevity, only a few example images/videos and notes. Replace with your own! -->
+      <div class="portfolio-item">
+        <div class="portfolio-media">
+          <img src="c:\Users\Niranjan\Downloads\WhatsApp Image 2025-08-09 at 10.14.12 PM.jpeg" alt="Mountains">
+        </div>
+        <div class="portfolio-note">
+          <strong>Niranjana [kuttyyyy]</strong><br>
+          i think first bday nallaa manja colour uhh dress potunu
+          minukkinu irukaa paaru thangamayiluuuu  😻💋
+        </div>
+      </div>
+      <div class="portfolio-item reverse">
+        <div class="portfolio-media">
+          <img src="C:\mov 4\Screenshot_20251104_140317_WhatsApp.jpg" controls poster=""></video>
+        </div>
+        <div class="portfolio-note">
+          <strong>Bokkaapalliiiii </strong><br>
+          Nallaa bokkapalllaaa kattikunuuu minukinu irupaaaa epayu
+        </div>
+      </div>
+      <div class="portfolio-item">
+        <div class="portfolio-media">
+          <img src="c:\Users\Niranjan\Downloads\WhatsApp Image 2025-08-09 at 10.46.21 PM.jpeg" alt="Cat Friend">
+        </div>
+        <div class="portfolio-note">
+          <strong>Its all started in this!</strong><br>
+          intha just 4 number 11.11 thaa intha poonakanni ya en life le sethuchu it is the main receipe in our love!
+        </div>
+      </div>
+      <div class="portfolio-item reverse">
+        <div class="portfolio-media">
+          <img src="C:\mov 4\Snapchat-216963920.jpg" alt="Smile">
+        </div>
+        <div class="portfolio-note">
+          <strong>3 dolls in one frame</strong><br>
+          
+        </div>
+      </div>
+      <div class="portfolio-item">
+        <div class="portfolio-media">
+          <img src="C:\mov 4\Snapchat-648666489.jpg" alt="Beach">
+        </div>
+        <div class="portfolio-note">
+          <strong>Beach Day</strong><br>
+          ithu intha pannikuuty iluthunu pona enna ethunuu sollamaa kudaaa aprooo paathaa shawarma kadaaa 
+        </div>
+      </div>
+      <div class="portfolio-item reverse">
+        <div class="portfolio-media">
+          <img src="C:\mov 4\Snapchat-1874882382.jpg" alt="Dog">
+        </div>
+        <div class="portfolio-note">
+          <strong>Dog Buddy</strong><br>
+          ithu enga clg canteen lee.. epome ipdithann class a cut adikaa ennaa kuptu torcher pannuvaaa....
+        </div>
+      </div>
+      <div class="portfolio-item">
+        <div class="portfolio-media">
+          <video src="C:\mov 4\VID-20250415-WA0031.mp4" controls poster="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?auto=format&fit=crop&w=400&q=80"></video>
+        </div>
+        <div class="portfolio-note">
+          <strong>Cat Video</strong><br>
+          ithuuu banglore IV lee engalodaaa best IV so many beautiful memories and so much of unforgettable moments  
+        </div>
+      </div>
+      <div class="portfolio-item reverse">
+        <div class="portfolio-media">
+          <img src="C:\mov 4\Screenshot_20250516_212123_VN - Video Editor.jpg" alt="Forest">
+        </div>
+        <div class="portfolio-note">
+          <strong>Forest Walk</strong><br>
+          enooda bday apoo enakuu madam enakuu rombaaa pudichaaa dodge car present pannangaaaa but lifetime le bestbdayyy...
+        </div>
+      </div>
+      <div class="portfolio-item">
+        <div class="portfolio-media">
+          <img src="C:\mov 4\Snapchat-118748116.jpg" alt="Cat Nap">
+        </div>
+        <div class="portfolio-note">
+          <strong>Cat Nap</strong><br>
+          madam..a mayakaa ethum venaa oru shawarma pothum azhagaa kadathii avan appan kitaa kaasu vaangalam
+        </div>
+      </div>
+      <div class="portfolio-item reverse">
+        <div class="portfolio-media">
+          <img src="C:\mov 4\Snapchat-2091353623.jpg" alt="Cat Pose">
+        </div>
+        <div class="portfolio-note">
+          <strong>Cat Pose</strong><br>
+         madam nallaa mookumutta friedrice saptu sea saww...
+        </div>
+      </div>
+      <!-- Next 20 pairs: two media per row, notes below -->
+      <div class="portfolio-grid-pair">
+        <div class="portfolio-grid-media">
+          <img src="C:\mov 4\Screenshot_20260308_154208_WhatsApp.jpg" alt="Mountains">
+          <div class="portfolio-grid-note">
+            <strong>Alien Moonjiiii</strong><br>
+            
+          </div>
+        </div>
+        <div class="portfolio-grid-media">
+          <video src="C:\mov 4\lv_0_20250812001202.mp4" controls></video>
+          <div class="portfolio-grid-note">
+            <strong>Best clips</strong><br>
+           chumma oru edittt..
+          </div>
+        </div>
+      </div>
+      <div class="portfolio-grid-pair">
+        <div class="portfolio-grid-media">
+          <img src="C:\mov 4\Snapchat-1563224566.jpg" alt="Cat">
+          <div class="portfolio-grid-note">
+            <strong>Cat Closeup</strong><br>
+            Naanum avalumm
+          </div>
+        </div>
+        <div class="portfolio-grid-media">
+          <img src="C:\mov 4\Snapchat-653449194.jpg" alt="Smile">
+          <div class="portfolio-grid-note">
+            <strong>Mentalkuutyyy</strong><br>
+           ipdithaann adikadii lusu ayiduvaaa konjooo...gene problem
+          </div>
+        </div>
+      </div>
+      <div class="portfolio-grid-pair">
+        <div class="portfolio-grid-media">
+          <img src="C:\mov 4\Screenshot_20250712_092422_WhatsApp.jpg" alt="Beach">
+          <div class="portfolio-grid-note">
+            <strong>Kattuvaasiiikuutyyy</strong><br>
+           adikadii inthaa maarii avalodaa palayaa palakam lam vantruu.. kattuuvaasii kudumbathulaa poranthathu iva thapuu ilaa.....
+          </div>
+        </div>
+        <div class="portfolio-grid-media">
+          <img src="C:\mov 4\Screenshot_20250623_131228_WhatsApp.jpg" alt="Dog">
+          <div class="portfolio-grid-note">
+            <strong>Minukkiii</strong><br>
+            madam ipdithannn puthu dress potu kaatii minukkuvangaa adikadiii...
+          </div>
+        </div>
+      </div>
+      <div class="portfolio-grid-pair">
+        <div class="portfolio-grid-media">
+          <video src="C:\mov 4\20251010_140040.mp4" controls></video>
+          <div class="portfolio-grid-note">
+            <strong>pannikutyyyy</strong><br>
+            oru eduthukeee dickeyy vachinu ukaravee mataa adinee irupeee mentalllll uhhhh....
+          </div>
+        </div>
+        <div class="portfolio-grid-media">
+          <img src="C:\mov 4\Screenshot_20251217_114617_Gallery.jpg" alt="Forest">
+          <div class="portfolio-grid-note">
+            <strong>Blue flag</strong><br>
+            ithuu edukuu pothu thaa nallaaa unthuu varanaa....
+          </div>
+        </div>
+      </div>
+      <div class="portfolio-grid-pair">
+        <div class="portfolio-grid-media">
+          <img src="C:\mov 4\Screenshot_20260307_190750_WhatsApp.jpg" alt="Cat Nap">
+          <div class="portfolio-grid-note">
+            <strong>Panniimoonjiiii</strong><br>
+            naan thaan sonneelee jean uhh ..
+          </div>
+        </div>
+        <div class="portfolio-grid-media">
+          <img src="C:\mov 4\Snapchat-637204281.jpg" alt="Cat Pose">
+          <div class="portfolio-grid-note">
+            <strong>kozhadhakutyyyyy</strong><br>
+            evloo azhgaaa thoongureee paaruuuuu
+          </div>
+        </div>
+      </div>
+      <div class="portfolio-grid-pair">
+        <div class="portfolio-grid-media">
+          <img src="C:\mov 4\Snapchat-1702538073.jpg" alt="Mountains">
+          <div class="portfolio-grid-note">
+            <strong>My dream pic</strong><br>
+            naanu avalum first time mailam ponum.
+          </div>
+        </div>
+        <div class="portfolio-grid-media">
+          <video src="C:\mov 4\lv_0_20251021155056.mp4" controls></video>
+          <div class="portfolio-grid-note">
+            <strong>clip</strong><br>
+            Noothukku noorava ava thaan ennavaa...
+          </div>
+        </div>
+      </div>
+      <div class="portfolio-grid-pair">
+        <div class="portfolio-grid-media">
+          <img src="C:\mov 4\IMG20250906111444.jpg" alt="Cat Stretch">
+          <div class="portfolio-grid-note">
+            <strong>My everything</strong><br>
+            Ipdilaam iva koodaa photo edupaananuu irunthee..
+          </div>
+        </div>
+        <div class="portfolio-grid-media">
+          <img src="C:\mov 4\Snapchat-1775998753.jpg" alt="Smiles">
+          <div class="portfolio-grid-note">
+            <strong>Arupadai murugar kovil</strong><br>
+            Engaloda favourite kovill..
+          </div>
+        </div>
+      </div>
+      <!-- Continue up to 30 stories... -->
+      <!-- New: Button to open message page -->
+      <button class="show-message-btn" id="show-message-btn">Show Messages</button>
+    </div>
+    <!-- Message Page -->
+    <div class="message-page" id="message-page">
+      <div class="message-box" id="animated-message"></div>
+      <button class="back-button" id="back-to-portfolio">Back to Portfolio</button>
+    </div>
+  </div>
+  <script>
+    document.getElementById('love-login-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var name = document.getElementById('name').value.trim();
+      var password = document.getElementById('password').value.trim();
+      var msg = document.getElementById('login-message');
+      if (name && password) {
+        msg.textContent = `Welcome, ${name}! Love is in the air 💖`;
+        setTimeout(function() {
+          document.getElementById('login-container').style.display = 'none';
+          document.getElementById('portfolio-section').style.display = 'block';
+        }, 1100);
+      } else {
+        msg.textContent = "Please enter both your name and password.";
+      }
+    });
+
+    // Show Messages Button handler
+    document.getElementById('show-message-btn').addEventListener('click', function() {
+      document.getElementById('portfolio-section').style.display = 'none';
+      document.getElementById('message-page').style.display = 'flex';
+      startMessageAnimation();
+    });
+
+    // Back button handler
+    document.getElementById('back-to-portfolio').addEventListener('click', function() {
+      document.getElementById('message-page').style.display = 'none';
+      document.getElementById('portfolio-section').style.display = 'block';
+      // Reset message animation for next time
+      document.getElementById('animated-message').innerHTML = '';
+      currentMsgIndex = 0; typing = false;
+    });
+
+    // Animated message logic
+    const messages = [
+      "Adiyeee poonakanniiii...",
+      "Sathiyamaaaa nee yean life le varuvenu naa expect e panalaaaaaaa",
+      "But ipo ennodaa inooru part a ayiteee evlooo irukuuuuu evloo nadanthruchuu lee",
+      "Avloo memories nama intha one year lee ipo kudaa onnu onnu nadantha maarii irukuu",
+      "Inthaa memories lam apdee kathulaa pogaa nambaa create panalaaa",
+      "its just a trailer of our movie....",
+      "Nambaa life long onnaa innuu nerayaa memoriess createe panuvomm",
+      "Happyy birthday my everything...",
+      "Enn thangamayiluuuu....",
+      "Enn Pondattiii...",
+      "Inimee un life le ellam nallathaave irukuu",
+      "Naan epayuu unkoodaa thaan irupe un pakathulee tha irupeee",
+      "Lovee you so muchhh maa, enjoy ur dayy",
+    ];
+    let currentMsgIndex = 0;
+    let typing = false;
+    function startMessageAnimation() {
+      typing = true;
+      currentMsgIndex = 0;
+      document.getElementById('animated-message').innerHTML = '';
+      showNextMessage();
+    }
+
+    function showNextMessage() {
+      if (currentMsgIndex >= messages.length) {
+        typing = false;
+        return;
+      }
+      let msg = messages[currentMsgIndex];
+      typeMessage(msg, function() {
+        setTimeout(function() {
+          currentMsgIndex++;
+          showNextMessage();
+        }, 950);
+      });
+    }
+
+    // This version appends each message as a new <div>, so previous lines stay visible!
+    function typeMessage(text, callback) {
+      var box = document.getElementById('animated-message');
+      let msgDiv = document.createElement('div');
+      msgDiv.style.marginBottom = '8px';
+      msgDiv.style.minHeight = '1.6em';
+      box.appendChild(msgDiv);
+      let i = 0;
+      function typeChar() {
+        if (!typing) return;
+        if (i < text.length) {
+          msgDiv.innerHTML += text.charAt(i);
+          i++;
+          setTimeout(typeChar, 35); // typing speed
+        } else {
+          setTimeout(callback, 400);
+        }
+      }
+      typeChar();
+    }
+  </script>
+</body>
+</html>
